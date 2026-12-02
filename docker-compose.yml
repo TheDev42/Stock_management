@@ -15,13 +15,17 @@ services:
       data-perms:
         condition: service_completed_successfully
     ports:
-      - "80:3000"   # host port 8085 -> the app. Change the 8085 if something else is using it
+      - "80:3000"   # host port 80 -> the app. Change the 80 if something else is using it
     volumes:
       - ./data:/data   # the database (and photos) live here: data/stock.db
     environment:
       TZ: Europe/London
       # Shown in the sidebar and the browser tab
       APP_NAME: "Stock Management"
+      # Dashboard summary (/api/v1/dashboard): an item at or below this many left counts as "low"
+      LOW_STOCK_THRESHOLD: "5"
+      # Optional: key the network Dashboard sends to read /api/v1/dashboard (also lets it past AUTH_USER / AUTH_PASS)
+      # API_KEY: "make-up-a-long-random-string"
       # Optional: uncomment both to require a login (browser basic-auth prompt)
       # AUTH_USER: admin
       # AUTH_PASS: change-me

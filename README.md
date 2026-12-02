@@ -9,6 +9,13 @@ Keeps the total of each stock item, what each order used, and what was bought.
 | **Add stock** | Enter what you bought: item (or a new one), quantity, supplier and price each. Below it, recent purchases. |
 | **Orders** | What each order used. **Undo** puts it all back. |
 
+## Dashboard summary
+
+`GET /api/v1/dashboard` is a read-only summary for the network Dashboard: stock levels (each item, low and out of stock),
+stock value, orders and units used (today / 7 / 30 days), purchases and spend. An item at or below `LOW_STOCK_THRESHOLD`
+(default 5, in `docker-compose.yml`) counts as low. Set `API_KEY` in `docker-compose.yml` to require a key for it
+(`X-API-Key` header, the same one typed into the Dashboard's settings); it also lets the Dashboard past `AUTH_USER` / `AUTH_PASS`.
+
 ## Run it
 
 ```
